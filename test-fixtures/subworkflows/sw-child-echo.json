@@ -1,0 +1,90 @@
+{
+  "id": "2",
+  "name": "Child Echo",
+  "nodes": [
+    {
+      "id": "c1",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "c2",
+      "name": "Echo Value",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "echoed",
+              "value": "={{ $json.val }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c3",
+      "name": "Report Echo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        400,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:0/child",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "echoed",
+              "value": "={{ $json.echoed }}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Echo Value",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Echo Value": {
+      "main": [
+        [
+          {
+            "node": "Report Echo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "1"
+}

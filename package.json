@@ -1,0 +1,58 @@
+{
+  "name": "n8n-to-agent-conversion",
+  "version": "0.3.0",
+  "description": "Convert n8n workflow JSON into agent skills (Claude Code / Hermes) — deterministic templates, sub-workflow support",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kims6305-bjk/n8n-to-agent-conversion.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kims6305-bjk/n8n-to-agent-conversion/issues"
+  },
+  "homepage": "https://github.com/kims6305-bjk/n8n-to-agent-conversion#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "n8n-to-agent": "./dist/cli/index.js"
+  },
+  "keywords": [
+    "n8n",
+    "claude-code",
+    "hermes",
+    "agent-skills",
+    "workflow",
+    "automation",
+    "cli",
+    "llm",
+    "typescript"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "start": "node dist/cli/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "eval:prompt": "npm run build && node dist/evals/run-prompt-eval.js",
+    "eval:prompt:update": "npm run build && node dist/evals/run-prompt-eval.js docs/prompt-evals/prompt-v1-baseline.json",
+    "eval:quality": "npm run build && node dist/evals/run-transpile-quality-eval.js",
+    "eval:quality:update": "npm run build && node dist/evals/run-transpile-quality-eval.js docs/prompt-evals/transpile-quality-v1-baseline.json",
+    "coverage:nodes": "npm run build && node dist/coverage/run-node-coverage.js",
+    "coverage:nodes:write": "node dist/coverage/run-node-coverage.js"
+  },
+  "dependencies": {
+    "typescript": "^5.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "vitest": "^1.6.0"
+  }
+}

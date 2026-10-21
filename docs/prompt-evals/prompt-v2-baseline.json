@@ -1,0 +1,133 @@
+{
+  "promptVersion": "v2",
+  "fixtureCount": 9,
+  "totals": {
+    "nodes": 40,
+    "edges": 31,
+    "warnings": 35,
+    "unknownNodes": 1,
+    "expressionNodes": 14,
+    "credentialRefs": 8,
+    "promptChars": 79689,
+    "estimatedTokens": 19928
+  },
+  "fixtures": [
+    {
+      "fixture": "ai-support-chatbot.json",
+      "workflowName": "AI Support Chatbot",
+      "triggerType": "webhook",
+      "nodeCount": 6,
+      "edgeCount": 5,
+      "warningCount": 11,
+      "unknownNodeCount": 0,
+      "expressionNodeCount": 3,
+      "credentialRefCount": 2,
+      "promptChars": 10945,
+      "estimatedTokens": 2737
+    },
+    {
+      "fixture": "daily-hacker-news-digest.json",
+      "workflowName": "Daily Hacker News Digest",
+      "triggerType": "schedule",
+      "nodeCount": 6,
+      "edgeCount": 5,
+      "warningCount": 4,
+      "unknownNodeCount": 0,
+      "expressionNodeCount": 2,
+      "credentialRefCount": 1,
+      "promptChars": 9541,
+      "estimatedTokens": 2386
+    },
+    {
+      "fixture": "github-webhook-to-slack.json",
+      "workflowName": "GitHub PR Review Notifier",
+      "triggerType": "webhook",
+      "nodeCount": 5,
+      "edgeCount": 4,
+      "warningCount": 5,
+      "unknownNodeCount": 0,
+      "expressionNodeCount": 3,
+      "credentialRefCount": 1,
+      "promptChars": 9805,
+      "estimatedTokens": 2452
+    },
+    {
+      "fixture": "notify-slack-on-postgres.json",
+      "workflowName": "Notify Slack on New Postgres Row",
+      "triggerType": "schedule",
+      "nodeCount": 5,
+      "edgeCount": 4,
+      "warningCount": 7,
+      "unknownNodeCount": 0,
+      "expressionNodeCount": 3,
+      "credentialRefCount": 2,
+      "promptChars": 10189,
+      "estimatedTokens": 2548
+    },
+    {
+      "fixture": "schedule-http-ping.json",
+      "workflowName": "Schedule HTTP Ping",
+      "triggerType": "schedule",
+      "nodeCount": 3,
+      "edgeCount": 2,
+      "warningCount": 0,
+      "unknownNodeCount": 0,
+      "expressionNodeCount": 0,
+      "credentialRefCount": 0,
+      "promptChars": 7061,
+      "estimatedTokens": 1766
+    },
+    {
+      "fixture": "schedule-noop-http-ping.json",
+      "workflowName": "Schedule NoOp HTTP Ping",
+      "triggerType": "schedule",
+      "nodeCount": 3,
+      "edgeCount": 2,
+      "warningCount": 0,
+      "unknownNodeCount": 0,
+      "expressionNodeCount": 0,
+      "credentialRefCount": 0,
+      "promptChars": 6961,
+      "estimatedTokens": 1741
+    },
+    {
+      "fixture": "sync-crm-with-custom-nodes.json",
+      "workflowName": "Sync CRM Contacts to Google Sheets",
+      "triggerType": "schedule",
+      "nodeCount": 5,
+      "edgeCount": 4,
+      "warningCount": 5,
+      "unknownNodeCount": 1,
+      "expressionNodeCount": 2,
+      "credentialRefCount": 2,
+      "promptChars": 9850,
+      "estimatedTokens": 2463
+    },
+    {
+      "fixture": "webhook-http-ping.json",
+      "workflowName": "Webhook HTTP Ping",
+      "triggerType": "webhook",
+      "nodeCount": 3,
+      "edgeCount": 2,
+      "warningCount": 1,
+      "unknownNodeCount": 0,
+      "expressionNodeCount": 0,
+      "credentialRefCount": 0,
+      "promptChars": 7232,
+      "estimatedTokens": 1808
+    },
+    {
+      "fixture": "webhook-if-http-ping.json",
+      "workflowName": "Webhook If HTTP Ping",
+      "triggerType": "webhook",
+      "nodeCount": 4,
+      "edgeCount": 3,
+      "warningCount": 2,
+      "unknownNodeCount": 0,
+      "expressionNodeCount": 1,
+      "credentialRefCount": 0,
+      "promptChars": 8105,
+      "estimatedTokens": 2027
+    }
+  ]
+}

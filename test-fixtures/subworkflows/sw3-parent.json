@@ -1,0 +1,115 @@
+{
+  "id": "41",
+  "name": "Nested Parent Flow",
+  "nodes": [
+    {
+      "id": "p1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "p2",
+      "name": "Set Greeting",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "val",
+              "value": "hello",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "p3",
+      "name": "Call Child Echo",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        400,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": "40"
+      }
+    },
+    {
+      "id": "p4",
+      "name": "Report Result",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        600,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:0/parent",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "got",
+              "value": "={{ $json.echoed }}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Greeting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Greeting": {
+      "main": [
+        [
+          {
+            "node": "Call Child Echo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Child Echo": {
+      "main": [
+        [
+          {
+            "node": "Report Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "1"
+}

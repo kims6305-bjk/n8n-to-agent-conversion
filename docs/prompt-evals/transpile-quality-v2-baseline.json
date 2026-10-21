@@ -1,0 +1,355 @@
+{
+  "promptVersion": "v2",
+  "tscAvailable": true,
+  "scenarioCount": 4,
+  "scenarios": [
+    {
+      "scenario": "valid_first_try",
+      "fixtureCount": 9,
+      "parseSuccessCount": 9,
+      "usedRetryCount": 0,
+      "retryRescuedCount": 0,
+      "outcomes": {
+        "success": 9,
+        "draft": 0,
+        "validation_skip": 0,
+        "parse_error": 0
+      },
+      "fixtures": [
+        {
+          "fixture": "ai-support-chatbot.json",
+          "scenario": "valid_first_try",
+          "parseSuccess": true,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "success"
+        },
+        {
+          "fixture": "daily-hacker-news-digest.json",
+          "scenario": "valid_first_try",
+          "parseSuccess": true,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "success"
+        },
+        {
+          "fixture": "github-webhook-to-slack.json",
+          "scenario": "valid_first_try",
+          "parseSuccess": true,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "success"
+        },
+        {
+          "fixture": "notify-slack-on-postgres.json",
+          "scenario": "valid_first_try",
+          "parseSuccess": true,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "success"
+        },
+        {
+          "fixture": "schedule-http-ping.json",
+          "scenario": "valid_first_try",
+          "parseSuccess": true,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "success"
+        },
+        {
+          "fixture": "schedule-noop-http-ping.json",
+          "scenario": "valid_first_try",
+          "parseSuccess": true,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "success"
+        },
+        {
+          "fixture": "sync-crm-with-custom-nodes.json",
+          "scenario": "valid_first_try",
+          "parseSuccess": true,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "success"
+        },
+        {
+          "fixture": "webhook-http-ping.json",
+          "scenario": "valid_first_try",
+          "parseSuccess": true,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "success"
+        },
+        {
+          "fixture": "webhook-if-http-ping.json",
+          "scenario": "valid_first_try",
+          "parseSuccess": true,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "scenario": "fixed_on_retry",
+      "fixtureCount": 9,
+      "parseSuccessCount": 9,
+      "usedRetryCount": 9,
+      "retryRescuedCount": 9,
+      "outcomes": {
+        "success": 9,
+        "draft": 0,
+        "validation_skip": 0,
+        "parse_error": 0
+      },
+      "fixtures": [
+        {
+          "fixture": "ai-support-chatbot.json",
+          "scenario": "fixed_on_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": true,
+          "outcome": "success"
+        },
+        {
+          "fixture": "daily-hacker-news-digest.json",
+          "scenario": "fixed_on_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": true,
+          "outcome": "success"
+        },
+        {
+          "fixture": "github-webhook-to-slack.json",
+          "scenario": "fixed_on_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": true,
+          "outcome": "success"
+        },
+        {
+          "fixture": "notify-slack-on-postgres.json",
+          "scenario": "fixed_on_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": true,
+          "outcome": "success"
+        },
+        {
+          "fixture": "schedule-http-ping.json",
+          "scenario": "fixed_on_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": true,
+          "outcome": "success"
+        },
+        {
+          "fixture": "schedule-noop-http-ping.json",
+          "scenario": "fixed_on_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": true,
+          "outcome": "success"
+        },
+        {
+          "fixture": "sync-crm-with-custom-nodes.json",
+          "scenario": "fixed_on_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": true,
+          "outcome": "success"
+        },
+        {
+          "fixture": "webhook-http-ping.json",
+          "scenario": "fixed_on_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": true,
+          "outcome": "success"
+        },
+        {
+          "fixture": "webhook-if-http-ping.json",
+          "scenario": "fixed_on_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": true,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "scenario": "still_broken_after_retry",
+      "fixtureCount": 9,
+      "parseSuccessCount": 9,
+      "usedRetryCount": 9,
+      "retryRescuedCount": 0,
+      "outcomes": {
+        "success": 0,
+        "draft": 9,
+        "validation_skip": 0,
+        "parse_error": 0
+      },
+      "fixtures": [
+        {
+          "fixture": "ai-support-chatbot.json",
+          "scenario": "still_broken_after_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": false,
+          "outcome": "draft"
+        },
+        {
+          "fixture": "daily-hacker-news-digest.json",
+          "scenario": "still_broken_after_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": false,
+          "outcome": "draft"
+        },
+        {
+          "fixture": "github-webhook-to-slack.json",
+          "scenario": "still_broken_after_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": false,
+          "outcome": "draft"
+        },
+        {
+          "fixture": "notify-slack-on-postgres.json",
+          "scenario": "still_broken_after_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": false,
+          "outcome": "draft"
+        },
+        {
+          "fixture": "schedule-http-ping.json",
+          "scenario": "still_broken_after_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": false,
+          "outcome": "draft"
+        },
+        {
+          "fixture": "schedule-noop-http-ping.json",
+          "scenario": "still_broken_after_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": false,
+          "outcome": "draft"
+        },
+        {
+          "fixture": "sync-crm-with-custom-nodes.json",
+          "scenario": "still_broken_after_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": false,
+          "outcome": "draft"
+        },
+        {
+          "fixture": "webhook-http-ping.json",
+          "scenario": "still_broken_after_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": false,
+          "outcome": "draft"
+        },
+        {
+          "fixture": "webhook-if-http-ping.json",
+          "scenario": "still_broken_after_retry",
+          "parseSuccess": true,
+          "usedRetry": true,
+          "retryRescued": false,
+          "outcome": "draft"
+        }
+      ]
+    },
+    {
+      "scenario": "unparseable_first_try",
+      "fixtureCount": 9,
+      "parseSuccessCount": 0,
+      "usedRetryCount": 0,
+      "retryRescuedCount": 0,
+      "outcomes": {
+        "success": 0,
+        "draft": 0,
+        "validation_skip": 0,
+        "parse_error": 9
+      },
+      "fixtures": [
+        {
+          "fixture": "ai-support-chatbot.json",
+          "scenario": "unparseable_first_try",
+          "parseSuccess": false,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "parse_error"
+        },
+        {
+          "fixture": "daily-hacker-news-digest.json",
+          "scenario": "unparseable_first_try",
+          "parseSuccess": false,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "parse_error"
+        },
+        {
+          "fixture": "github-webhook-to-slack.json",
+          "scenario": "unparseable_first_try",
+          "parseSuccess": false,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "parse_error"
+        },
+        {
+          "fixture": "notify-slack-on-postgres.json",
+          "scenario": "unparseable_first_try",
+          "parseSuccess": false,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "parse_error"
+        },
+        {
+          "fixture": "schedule-http-ping.json",
+          "scenario": "unparseable_first_try",
+          "parseSuccess": false,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "parse_error"
+        },
+        {
+          "fixture": "schedule-noop-http-ping.json",
+          "scenario": "unparseable_first_try",
+          "parseSuccess": false,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "parse_error"
+        },
+        {
+          "fixture": "sync-crm-with-custom-nodes.json",
+          "scenario": "unparseable_first_try",
+          "parseSuccess": false,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "parse_error"
+        },
+        {
+          "fixture": "webhook-http-ping.json",
+          "scenario": "unparseable_first_try",
+          "parseSuccess": false,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "parse_error"
+        },
+        {
+          "fixture": "webhook-if-http-ping.json",
+          "scenario": "unparseable_first_try",
+          "parseSuccess": false,
+          "usedRetry": false,
+          "retryRescued": false,
+          "outcome": "parse_error"
+        }
+      ]
+    }
+  ]
+}

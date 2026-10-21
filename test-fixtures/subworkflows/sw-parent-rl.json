@@ -1,0 +1,51 @@
+{
+  "id": "30",
+  "name": "Parent RL",
+  "nodes": [
+    {
+      "id": "r1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "r2",
+      "name": "Call Child RL",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "workflow": {
+          "__rl": true,
+          "value": "Child Echo",
+          "mode": "name",
+          "cachedResultName": "Child Echo"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Call Child RL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "1"
+}

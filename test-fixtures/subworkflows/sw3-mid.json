@@ -1,0 +1,115 @@
+{
+  "id": "40",
+  "name": "Mid Flow",
+  "nodes": [
+    {
+      "id": "c1",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "c2",
+      "name": "Echo Value",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "val",
+              "value": "={{ $json.val }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c4",
+      "name": "Call Leaf",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        400,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": "2"
+      }
+    },
+    {
+      "id": "c5",
+      "name": "Report Mid",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        600,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:0/mid",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "echoed",
+              "value": "={{ $json.echoed }}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Echo Value",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Echo Value": {
+      "main": [
+        [
+          {
+            "node": "Call Leaf",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Leaf": {
+      "main": [
+        [
+          {
+            "node": "Report Mid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "1"
+}
