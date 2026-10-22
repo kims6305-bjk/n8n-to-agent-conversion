@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;background:#0f172a;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#e2e8f0;padding:44px 52px}
+h1{font-size:40px;font-weight:800;color:#fff;letter-spacing:-.5px}
+h1 span{color:#f97316}
+.sub{font-size:19px;color:#94a3b8;margin-top:8px}
+.flow{display:flex;align-items:center;gap:14px;margin-top:40px}
+.box{border-radius:14px;padding:18px 16px;background:#1e293b;border:2px solid #334155;text-align:center}
+.box b{display:block;font-size:19px;color:#fff;margin-bottom:6px}
+.box small{font-size:14px;color:#94a3b8;line-height:1.4}
+.in{border-color:#f97316;width:190px}
+.ir{width:150px}
+.split{display:flex;flex-direction:column;gap:14px}
+.det{border-color:#22c55e;width:250px}
+.llm{border-color:#a78bfa;width:250px}
+.out{border-color:#38bdf8;width:300px;text-align:left}
+.out code{font-family:Menlo,monospace;font-size:13px;color:#cbd5e1;display:block;line-height:1.6}
+.arr{font-size:30px;color:#64748b}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-top:8px}
+.g{background:#14532d;color:#86efac}.p{background:#3b0764;color:#d8b4fe}
+.foot{display:flex;gap:16px;margin-top:40px}
+.f{flex:1;background:#1e293b;border-radius:12px;padding:14px 18px;font-size:15px;color:#cbd5e1}
+.f b{color:#fff;font-size:22px;display:block}
+</style></head><body>
+<h1>n8n workflow <span>→</span> agent skill</h1>
+<div class="sub">Convert exported n8n JSON into a Hermes / Claude Code skill that runs without an n8n server.</div>
+<div class="flow">
+ <div class="box in"><b>n8n workflow</b><small>exported JSON<br>or n8n API</small></div>
+ <div class="arr">→</div>
+ <div class="box ir"><b>Parse → IR</b><small>nodes, edges,<br>expressions</small></div>
+ <div class="arr">→</div>
+ <div class="split">
+  <div class="box det"><b>Deterministic template</b><small>notify chains · HTTP chains ·<br>sub-workflows · ={{ }}</small><br><span class="tag g">no LLM · same output every time</span></div>
+  <div class="box llm"><b>LLM for the rest</b><small>via logged-in hermes / claude CLI<br>no tools · tsc check · 1 retry</small><br><span class="tag p">OAuth · no API key</span></div>
+ </div>
+ <div class="arr">→</div>
+ <div class="box out"><b>~/.hermes/skills/&lt;name&gt;/</b><code>SKILL.md<br>scripts/run.js<br>workflows/&lt;slug&gt;/run.js<br>warnings.json</code></div>
+</div>
+<div class="foot">
+ <div class="f"><b>479</b>n8n node types mapped</div>
+ <div class="f"><b>any depth</b>parent → child → grandchild sub-workflows</div>
+ <div class="f"><b>warnings.json</b>every stubbed / degraded node listed</div>
+ <div class="f"><b>289</b>tests</div>
+</div>
+</body></html>

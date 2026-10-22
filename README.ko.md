@@ -2,6 +2,8 @@
 
 [English](README.md) | **한국어**
 
+![n8n workflow → agent skill](docs/images/overview.png)
+
 n8n에서 내보낸 워크플로우를 n8n 서버 없이 돌아가는 **Hermes 스킬**로 바꿔 줍니다.
 
 ```bash
@@ -16,18 +18,6 @@ n8n-to-agent convert my-workflow.json
 Hermes 같은 에이전트를 이미 쓰고 있다면, n8n 자동화는 에이전트가 읽고 호출하고 고칠 수 있는 스킬로 두는 편이 낫습니다. 실행 환경이 하나로 줄고, 따로 켜 둘 서버도 없어지기 때문입니다. 하지만 손으로 옮기면 느리고 실수가 잦습니다. 이 CLI는 기계적으로 옮길 수 있는 부분을 처리하고, 옮기지 못한 부분은 빠짐없이 알려 줍니다.
 
 ## 동작 방식
-
-```mermaid
-flowchart LR
-  A[n8n 워크플로우 JSON<br/>파일 또는 n8n API] --> B[파싱 → IR]
-  B --> C{결정론 템플릿에<br/>맞는가?}
-  C -- 예 --> D[순수 JS, LLM 없음]
-  C -- 아니오 --> E[OAuth CLI로 LLM 호출<br/>hermes / claude]
-  E --> F[tsc 검사<br/>오류 시 1회 재시도]
-  D --> G[스킬 패키징]
-  F --> G
-  G --> H[~/.hermes/skills/&lt;name&gt;/]
-```
 
 - **결정론 우선.** 알림 체인(트리거 → set/IF → Slack/Telegram/HTTP), 직선형 HTTP 체인, `={{ }}` 표현식은 모델이 아니라 코드가 변환합니다. 결과가 매번 같고 비용도 들지 않습니다.
 - **나머지만 LLM.** 템플릿으로 처리할 수 없는 부분만 LLM이 맡습니다. 생성된 코드는 `tsc`를 통과해야 합니다. 실패하면 컴파일 오류를 모델에 돌려줘서 한 번 더 시도하고, 그래도 실패하면 `draft/`에 저장합니다.
@@ -123,11 +113,4 @@ npm test                  # 289개, 부모 → 중간 → 손자 실제 실행 �
 
 ## 출처와 라이선스
 
-[just-claw-it/n8n-to-claw](https://github.com/just-claw-it/n8n-to-claw)(MIT)를 바탕으로 했습니다. 이 포크에서 추가한 것은 다음과 같습니다.
-
-- 결정론 템플릿과 표현식 해석기
-- 여러 단으로 중첩되는 하위 워크플로우 패키징
-- Hermes 타깃
-- OAuth 기반 LLM 연결
-
-[MIT](LICENSE) 라이선스로 배포합니다.
+[just-claw-it/n8n-to-claw](https://github.com/just-claw-it/n8n-to-claw)(MIT)를 바탕으로 했습니다. [MIT](LICENSE) 라이선스로 배포합니다.

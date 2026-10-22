@@ -2,6 +2,8 @@
 
 **English** | [한국어](README.ko.md)
 
+![n8n workflow → agent skill](docs/images/overview.png)
+
 Turn an exported n8n workflow into a **Hermes skill** you can run without an n8n server.
 
 ```bash
@@ -16,18 +18,6 @@ n8n-to-agent convert my-workflow.json
 If you already run an agent like Hermes, your n8n automations work better as skills the agent can read, call and fix. That means one runtime instead of two, and no separate server to keep alive. Porting them by hand is slow and easy to get wrong. This CLI does the mechanical part and tells you exactly what it couldn't convert.
 
 ## How it works
-
-```mermaid
-flowchart LR
-  A[n8n workflow JSON<br/>file or n8n API] --> B[Parse → IR]
-  B --> C{Deterministic<br/>template fits?}
-  C -- yes --> D[Plain JS, no LLM]
-  C -- no --> E[LLM via OAuth CLI<br/>hermes / claude]
-  E --> F[tsc check<br/>retry once on error]
-  D --> G[Package skill]
-  F --> G
-  G --> H[~/.hermes/skills/&lt;name&gt;/]
-```
 
 - **Deterministic first.** Notify chains (trigger → set/IF → Slack/Telegram/HTTP), linear HTTP chains and `={{ }}` expressions are translated by code, not by a model. The output is the same every time and costs nothing.
 - **LLM only for the rest.** Anything a template can't handle goes to an LLM. The generated code must pass `tsc`. If it fails, the compiler error goes back to the model for one retry. If it still fails, the output is written to `draft/`.
@@ -123,11 +113,4 @@ Architecture notes are in [docs/architecture.md](docs/architecture.md), and rele
 
 ## Credits and license
 
-This project is based on [just-claw-it/n8n-to-claw](https://github.com/just-claw-it/n8n-to-claw) (MIT). This fork adds:
-
-- the deterministic templates and expression resolver
-- sub-workflow packaging with multi-level nesting
-- the Hermes target
-- OAuth-based LLM access
-
-Released under the [MIT](LICENSE) license.
+Based on [just-claw-it/n8n-to-claw](https://github.com/just-claw-it/n8n-to-claw) (MIT). Released under the [MIT](LICENSE) license.
