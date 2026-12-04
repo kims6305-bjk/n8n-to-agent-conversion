@@ -11,7 +11,7 @@ n8n-to-agent convert my-workflow.json
 # → ~/.hermes/skills/my-workflow/SKILL.md + scripts/run.js
 ```
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: Source-available NC](https://img.shields.io/badge/License-Source--available%20NC-orange.svg)](LICENSE)
 
 ## Why
 
@@ -113,4 +113,4 @@ Architecture notes are in [docs/architecture.md](docs/architecture.md), and rele
 
 ## Credits and license
 
-Based on [just-claw-it/n8n-to-claw](https://github.com/just-claw-it/n8n-to-claw) (MIT). Released under the [MIT](LICENSE) license.
+Based on [just-claw-it/n8n-to-claw](https://github.com/just-claw-it/n8n-to-claw) (MIT). The n8n-to-claw portions stay under MIT ([LICENSES/MIT-n8n-to-claw.txt](LICENSES/MIT-n8n-to-claw.txt)). Everything else: Source-available, non-commercial — see [LICENSE](LICENSE) and [NOTICE](NOTICE). GitHub forks and pull requests are welcome; commercial use and redistribution outside a GitHub fork need written permission. Copies obtained before 2026-12-05 stay under MIT.

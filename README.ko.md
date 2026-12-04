@@ -11,7 +11,7 @@ n8n-to-agent convert my-workflow.json
 # → ~/.hermes/skills/my-workflow/SKILL.md + scripts/run.js
 ```
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: Source-available NC](https://img.shields.io/badge/License-Source--available%20NC-orange.svg)](LICENSE)
 
 ## 왜 만들었나
 
@@ -113,4 +113,4 @@ npm test                  # 289개, 부모 → 중간 → 손자 실제 실행 �
 
 ## 출처와 라이선스
 
-[just-claw-it/n8n-to-claw](https://github.com/just-claw-it/n8n-to-claw)(MIT)를 바탕으로 했습니다. [MIT](LICENSE) 라이선스로 배포합니다.
+[just-claw-it/n8n-to-claw](https://github.com/just-claw-it/n8n-to-claw)(MIT)를 바탕으로 했습니다. n8n-to-claw 유래 부분은 MIT 유지([LICENSES/MIT-n8n-to-claw.txt](LICENSES/MIT-n8n-to-claw.txt)). 나머지: 소스 공개·비상업 라이선스 — [LICENSE](LICENSE)·[NOTICE](NOTICE) 참고. GitHub 포크·PR은 환영하며, 상업 이용과 포크 밖 재배포는 사전 서면 허락이 필요합니다. 2026-12-05 이전에 받은 사본은 MIT가 유지됩니다.
