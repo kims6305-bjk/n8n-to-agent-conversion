@@ -2,6 +2,10 @@
 
 **English** | [한국어](README.ko.md)
 
+> **TL;DR** — What: a CLI that converts an exported n8n workflow into a Hermes skill (`SKILL.md` + plain Node.js `scripts/run.js`) that runs without an n8n server; Claude Code and OpenClaw layouts are also available.
+> For: people who already run an agent like Hermes and want their n8n automations as skills the agent can read, call and fix.
+> Bottom line: common patterns are translated deterministically by code, only the rest goes to an LLM through an agent CLI you are already logged into (no API key, no tools), and every stubbed or degraded node is listed in `warnings.json`; review it before running.
+
 ![n8n workflow → agent skill](docs/images/overview.png)
 
 Turn an exported n8n workflow into a **Hermes skill** you can run without an n8n server.
@@ -110,6 +114,17 @@ npm test                  # 289 tests, including a parent → mid → leaf run
 ```
 
 Architecture notes are in [docs/architecture.md](docs/architecture.md), and release notes in [CHANGELOG.md](CHANGELOG.md).
+
+## FAQ
+
+### How do I convert an n8n workflow into an AI agent skill?
+Export the workflow JSON, build the CLI (`npm install && npm run build`) and run `n8n-to-agent convert workflow.json`; the skill is written to `~/.hermes/skills/<workflow-name>/`. Start a new Hermes session so it picks up the skill.
+
+### Do I need an OpenAI API key?
+No. With `LLM_PROVIDER=hermes` or `claude` the converter uses the agent CLI you are already logged into; an OpenAI-compatible HTTP provider remains only as a legacy option.
+
+### Will every n8n node convert?
+479 node types are mapped; unknown community nodes become stubs, uncommon expressions are reported rather than guessed, and very large workflows (50+ nodes) can exceed a model's context.
 
 ## Credits and license
 
