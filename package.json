@@ -33,7 +33,7 @@
     "README.md",
     "LICENSE"
   ],
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "scripts": {
     "build": "tsc",
     "prepublishOnly": "npm run build",
